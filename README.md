@@ -1,2 +1,0 @@
-# ChatGPT-Clone
-ChatGPT Clone

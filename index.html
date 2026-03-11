@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My AI Chatbot</title>
+<style>
+body{font-family:Arial;background:#f4f4f4}
+#chat{width:90%;max-width:600px;margin:auto;background:white;padding:20px;border-radius:10px}
+#messages{height:350px;overflow-y:auto;margin-bottom:10px}
+</style>
+</head>
+
+<body>
+
+<div id="chat">
+<h2>AI Chatbot</h2>
+
+<div id="messages"></div>
+
+<input id="input" placeholder="Ask anything..." style="width:75%">
+<button onclick="send()">Send</button>
+
+</div>
+
+<script>
+
+async function send(){
+
+let input=document.getElementById("input").value
+let messages=document.getElementById("messages")
+
+messages.innerHTML += "<p><b>You:</b> "+input+"</p>"
+
+let response = await fetch("https://api.openai.com/v1/chat/completions",{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"Authorization":"Bearer YOUR_API_KEY"
+},
+body:JSON.stringify({
+model:"gpt-4o-mini",
+messages:[{role:"user",content:input}]
+})
+})
+
+let data = await response.json()
+
+let reply = data.choices[0].message.content
+
+messages.innerHTML += "<p><b>AI:</b> "+reply+"</p>"
+
+}
+
+</script>
+
+</body>
+</html>
